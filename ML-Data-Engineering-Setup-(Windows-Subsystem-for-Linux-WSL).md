@@ -1,6 +1,6 @@
 Since Apple decided to go back to their walled garden CPU hardware for Macs it seems that Microsoft WSL seems a better choice for development environment for local jupyter notebook based deep learning and data engineering. Raw WSL seems to use less memory than docker which will help larger use cases. These instructions can be used to set up a docker environment as well.
 
-`cmd
+`
 sudo apt update
 # download and install conda
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
