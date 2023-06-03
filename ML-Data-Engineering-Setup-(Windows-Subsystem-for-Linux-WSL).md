@@ -2,8 +2,12 @@ Since Apple decided to go back to their walled garden CPU hardware for Macs it s
 
 ```shell
 sudo apt update
+
+# install conda with libmamba solver
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh
+bash ~/miniconda.sh -b -p ~/miniconda
+eval "$(~/miniconda/bin/conda shell.bash hook)"
 conda update -n base conda
 conda install -n base conda-libmamba-solver
 conda config --set solver libmamba
@@ -13,8 +17,8 @@ conda install -c conda-forge jupyterlab -y
 conda install pytorch torchvision torchaudio pytorch-cuda -c pytorch -c nvidia -y
 conda install numpy pandas tensorboard matplotlib tqdm pyyaml -y
 conda install torch-directml -y
-pip install torch-directml
-sudo apt-get install openjdk-11-jdk
+pip install torch-directml -y
+sudo apt-get install openjdk-11-jdk -y
 sudo snap install pycharm-community --classic
 ```
 
