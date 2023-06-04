@@ -1,6 +1,6 @@
 Since Apple decided to go back to their walled garden CPU hardware for Macs it seems that Microsoft WSL seems a better choice for development environment for local jupyter notebook based deep learning and data engineering. Especially when your deployment environment is most likely Linux anyway. Raw WSL seems to use less memory than docker which will help larger use cases. WSL2 also cleans up after itself automatically when you switch tasks and pulls resources only when needed which is super handy. These instructions could be used to set up a docker environment as well, but docker seems pointless when using WSL directly if you like to understand the whole stack.
 
-The first step is to use a Windows Command Prompt to run the installer for Windows System for Linux (wsl) then follow the prompts and create the default Ubuntu WSL instance.
+The first step is to use a Windows Command Prompt to run the installer for Windows System for Linux (WSL) then follow the default prompts and create the Ubuntu WSL instance and create your user.
 ```shell
 wsl --install
 ```
