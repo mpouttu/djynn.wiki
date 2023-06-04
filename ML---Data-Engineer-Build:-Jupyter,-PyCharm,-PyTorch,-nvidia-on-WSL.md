@@ -1,0 +1,76 @@
+Since Apple decided to go back to their walled garden CPU hardware for Macs it seems that Microsoft WSL seems a better choice for development environment for local jupyter notebook based deep learning and data engineering. Especially when your deployment environment is most likely Linux anyway. Raw WSL seems to use less memory than docker which will help larger use cases. WSL2 also cleans up after itself automatically when you switch tasks and pulls resources only when needed which is super handy. These instructions could be used to set up a docker environment as well, but docker seems pointless when using WSL directly if you like to understand the whole stack.
+
+The first step is to use a Windows Command Prompt to run the installer for Windows System for Linux (wsl) then follow the prompts and create the default Ubuntu WSL instance.
+```shell
+wsl --install
+```
+
+A Ubuntu window will popup and the other commands below will now be run within the WSL environment:
+```shell
+# update packages
+sudo apt update
+
+# install conda with libmamba solver
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda.sh
+bash ~/miniconda.sh -b -p ~/miniconda
+eval "$(~/miniconda/bin/conda shell.bash hook)"
+conda update -n base conda
+conda install -n base conda-libmamba-solver
+conda config --set solver libmamba
+
+# create juypter conda env with jupyterlab
+conda create --name jupyter python=3.7 -y
+conda activate jupyter
+conda install -c conda-forge jupyterlab -y
+
+# install pytorch and some related dependencies + hardware acceleration
+conda install pytorch torchvision torchaudio pytorch-cuda -c pytorch -c nvidia -y
+conda install numpy pandas tensorboard matplotlib tqdm pyyaml -y
+conda install torch-directml -y
+pip install torch-directml -y
+
+# install jdk and pycharm (this will run an efficient unix based pycharm)
+sudo apt-get install openjdk-11-jdk -y
+sudo snap install pycharm-community --classic
+```
+
+## Testing PyCharm
+Yes with the newest version of WSL you can run any Ubuntu GUI app natively. It is fast and memory efficient compared to docker. To run the PyCharm version you just installed, just execute:
+```shell
+pycharm-community
+```
+
+## Testing Jupyter
+If it is not already active, activate the conda jupyter environment we created earlier, then run jupyter lab:
+```shell
+conda activate jupyter
+jupyter lab
+```
+When the script finishes starting the last message in the window will look like this:
+```shell
+    Or copy and paste one of these URLs:
+        http://localhost:8888/lab?token=blablabla
+```
+Copy the URL into your browser window to use JupyterLab. 
+
+## Testing PyTorch with nvidia GPU acceleration
+Run python, then paste the following script:
+```python
+import torch
+import torch_directml
+dml = torch_directml.device()
+tensor1 = torch.tensor([1]).to(dml) # Note that dml is a variable, not a string!
+tensor2 = torch.tensor([2]).to(dml)
+dml_algebra = tensor1 + tensor2
+dml_algebra.item()
+```
+You should see a result that displays a sum of 3 on the last similar to the following, this indicates all is well:
+```shell
+>>> import torch_directml
+>>> dml = torch_directml.device()
+>>> tensor1 = torch.tensor([1]).to(dml) # Note that dml is a variable, not a string!
+>>> tensor2 = torch.tensor([2]).to(dml)
+>>> dml_algebra = tensor1 + tensor2
+>>> dml_algebra.item()
+3
+```
