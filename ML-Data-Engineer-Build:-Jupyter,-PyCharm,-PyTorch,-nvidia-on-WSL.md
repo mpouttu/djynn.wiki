@@ -17,7 +17,6 @@ sudo apt update
 # install conda and follow the prompts
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda.sh
 bash ~/miniconda.sh
-rm ~/miniconda.sh
 
 # add libmamba to conda to make the solver run well with complex ML packages
 conda update -n base conda -y
