@@ -36,12 +36,6 @@ sudo apt-get install openjdk-11-jdk -y
 sudo snap install pycharm-community --classic
 ```
 
-## Testing PyCharm
-Yes with the newest version of WSL you can run any Ubuntu GUI app natively. It is fast and memory efficient compared to docker. To run the PyCharm version you just installed, just execute:
-```shell
-pycharm-community
-```
-
 ## Testing Jupyter
 If it is not already active, activate the conda jupyter environment we created earlier, then run jupyter lab:
 ```shell
@@ -76,3 +70,10 @@ You should see a result that displays a sum of 3 on the last similar to the foll
 >>> dml_algebra.item()
 3
 ```
+
+## Testing PyCharm
+Yes with the newest version of WSL you can run any Ubuntu GUI app natively. It is fast and memory efficient compared to docker. To run the PyCharm version you just installed, just execute:
+```shell
+pycharm-community
+```
+
