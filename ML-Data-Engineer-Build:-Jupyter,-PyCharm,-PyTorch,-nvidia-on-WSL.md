@@ -7,7 +7,7 @@ To start the install, click the Start menu then type "cmd", and run the followin
 wsl --install
 ```
 
-An Ubuntu window will popup now you can run the commands below within the WSL Ubuntu environment, I also recommend right clicking and pinning the Ubuntu icon to the start menu as you will be using it a lot:
+After the few minute install process, an "Ubuntu" window will popup now you can run the commands below within the WSL Ubuntu environment, I also recommend right clicking and pinning the Ubuntu icon to the start menu as you will be using it a lot:
 ```shell
 # update packages
 sudo apt update
@@ -31,7 +31,7 @@ conda install numpy pandas tensorboard matplotlib tqdm pyyaml -y
 conda install torch-directml -y
 pip install torch-directml -y
 
-# install jdk and pycharm (this will run an efficient unix based pycharm)
+# install jdk and pycharm (this will install an efficient unix based pycharm)
 sudo apt-get install openjdk-11-jdk -y
 sudo snap install pycharm-community --classic
 ```
