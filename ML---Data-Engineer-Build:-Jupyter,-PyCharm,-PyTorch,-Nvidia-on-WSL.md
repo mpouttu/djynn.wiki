@@ -1,4 +1,4 @@
-Since Apple decided to go back to their walled garden CPU hardware for Macs it seems that Microsoft WSL seems a better choice for development environment for local jupyter notebook based deep learning and data engineering. Raw WSL seems to use less memory than docker which will help larger use cases. These instructions can be used to set up a docker environment as well.
+Since Apple decided to go back to their walled garden CPU hardware for Macs it seems that Microsoft WSL seems a better choice for development environment for local jupyter notebook based deep learning and data engineering. Raw WSL seems to use less memory than docker which will help larger use cases. WSL2 also cleans up after itself automatically when you switch tasks and pulls resources only when needed which is super handy. These instructions can be used to set up a docker environment as well, but docker seems pointless when using WSL directly if you like to understand the whole stack.
 
 ```shell
 sudo apt update
