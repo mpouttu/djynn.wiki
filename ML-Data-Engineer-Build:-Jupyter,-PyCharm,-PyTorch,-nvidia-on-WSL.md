@@ -60,7 +60,7 @@ tensor2 = torch.tensor([2]).to(dml)
 dml_algebra = tensor1 + tensor2
 dml_algebra.item()
 ```
-You should see a result that displays a sum of 3 on the last similar to the following, this indicates all is well:
+You should see a result that displays a sum of 3 on the last line similar to the following, this indicates all is well:
 ```shell
 >>> import torch_directml
 >>> dml = torch_directml.device()
