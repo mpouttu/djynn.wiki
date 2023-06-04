@@ -12,12 +12,14 @@ After the few minute install process, an "Ubuntu" window will popup now you can 
 # update packages
 sudo apt update
 
-# install conda with libmamba solver
+# install conda and follow the prompts
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda.sh
-bash ~/miniconda.sh -b -p ~/miniconda
-eval "$(~/miniconda/bin/conda shell.bash hook)"
-conda update -n base conda
-conda install -n base conda-libmamba-solver
+bash ~/miniconda.sh
+rm ~/miniconda.sh
+
+# add libmamba to conda to make the solver run well with complex ML packages
+conda update -n base conda -y
+conda install -n base conda-libmamba-solver -y
 conda config --set solver libmamba
 
 # create juypter conda env with jupyterlab
@@ -26,10 +28,9 @@ conda activate jupyter
 conda install -c conda-forge jupyterlab -y
 
 # install pytorch and some related dependencies + hardware acceleration
-conda install pytorch torchvision torchaudio pytorch-cuda -c pytorch -c nvidia -y
+conda install pytorch cpuonly torchvision torchaudio pytorch-cuda -c pytorch -c nvidia -y
 conda install numpy pandas tensorboard matplotlib tqdm pyyaml -y
-conda install torch-directml -y
-pip install torch-directml -y
+pip install torch-directml
 
 # install jdk and pycharm (this will install an efficient unix based pycharm)
 sudo apt-get install openjdk-11-jdk -y
@@ -54,11 +55,11 @@ Run python, then paste the following script:
 ```python
 import torch
 import torch_directml
-dml = torch_directml.device()
-tensor1 = torch.tensor([1]).to(dml) # Note that dml is a variable, not a string!
-tensor2 = torch.tensor([2]).to(dml)
-dml_algebra = tensor1 + tensor2
-dml_algebra.item()
+dm = torch_directml.device()
+tensor1 = torch.tensor([1]).to(dm)
+tensor2 = torch.tensor([2]).to(dm)
+dm_algebra = tensor1 + tensor2
+dm_algebra.item()
 ```
 You should see a result that displays a sum of 3 on the last line similar to the following, this indicates all is well:
 ```shell
