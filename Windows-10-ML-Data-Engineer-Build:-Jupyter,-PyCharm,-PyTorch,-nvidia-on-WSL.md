@@ -80,4 +80,4 @@ pycharm-community
 ```
 
 ## Additional Resources
-Please see the Microsoft [PyTorch WSL Installation Guide](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-pytorch-wsl) for more examples and also if you want the [TensorFlow Installation Guide](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-tensorflow-plugin) is also available with some instructions for WSI.
+Please see the Microsoft [PyTorch WSL Installation Guide](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-pytorch-wsl) for more examples and also if you want the [TensorFlow Installation Guide](https://learn.microsoft.com/en-us/windows/ai/directml/gpu-tensorflow-plugin) is also available with some instructions for WSL.
